@@ -8,7 +8,7 @@ use App\Http\Response;
 class EditContactController extends AbstractController {
     public function process(Request $request): Response {
         $dir = self::CONTACTS_DIR;
-        $fileName = basename($request->getUri());
+        $fileName = urldecode(basename($request->getUri()));
 
         $headers = $request->getHeaders();
 

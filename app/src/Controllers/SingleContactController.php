@@ -8,7 +8,7 @@ use App\Http\Response;
 class SingleContactController extends AbstractController {
     public function process(Request $request): Response {
         $dir = self::CONTACTS_DIR;
-        $fileName = basename($request->getUri());
+        $fileName = urldecode(basename($request->getUri()));
 
         if (is_dir($dir)) {
             $contacts = scandir($dir);
